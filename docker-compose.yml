@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  app:
+    container_name: FAKE-NID-API
+    build:
+      context: ./
+      dockerfile: ./Docker/Dockerfile
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/app
+    environment:
+      - APP_ENV=local
+      - DB_URL=sqlite:///./fakenid.db
